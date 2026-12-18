@@ -3,181 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>搶單王｜選擇權行情搶單大作戰</title>
+<title>搶單王｜特價包裹大作戰</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #23201c;
-  --paper: #fffaf0;
-  --sun: #ffd84d;
-  --sky: #7fd3f5;
-  --mint: #6fdc9b;
-  --tomato: #ff6b5b;
-  --grape: #9b7bff;
-  --peach: #ffb38a;
+  --ink: #23201c; --paper: #fffaf0; --sun: #ffd84d; --sky: #7fd3f5; --mint: #6fdc9b;
+  --tomato: #ff6b5b; --grape: #9b7bff; --peach: #ffb38a; --road: #d9d2c3;
   --shadow: 4px 4px 0 var(--ink);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; min-height: 100%; }
 body {
-  font-family: "Huninn", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  color: var(--ink);
-  background-color: var(--sun);
-  background-image: radial-gradient(rgba(35,32,28,.13) 2px, transparent 2.5px);
-  background-size: 22px 22px;
-  user-select: none; -webkit-user-select: none;
-  overflow-x: hidden;
+  font-family: "Huninn", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: var(--ink);
+  background-color: var(--sun); background-image: radial-gradient(rgba(35,32,28,.13) 2px, transparent 2.5px); background-size: 22px 22px;
+  user-select: none; -webkit-user-select: none; overflow-x: hidden;
 }
 button { font-family: inherit; color: inherit; cursor: pointer; }
-.screen { display: none; min-height: 100%; padding: 18px 14px 28px; max-width: 760px; margin: 0 auto; }
+.screen { display: none; padding: 16px 12px 28px; max-width: 720px; margin: 0 auto; }
 .screen.on { display: block; animation: pop .25s ease-out; }
-@keyframes pop { from { transform: scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
-
-.card {
-  background: var(--paper); border: 3px solid var(--ink); border-radius: 18px;
-  box-shadow: var(--shadow); padding: 16px;
-}
+@keyframes pop { from { transform: scale(.97); opacity: .3; } to { transform: none; opacity: 1; } }
+.card { background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; }
 .btn {
-  display: inline-block; border: 3px solid var(--ink); border-radius: 999px; padding: 12px 26px;
-  font-size: 20px; background: var(--tomato); color: #fff; box-shadow: var(--shadow);
-  text-shadow: 2px 2px 0 var(--ink); transition: transform .08s;
+  display: inline-block; border: 3px solid var(--ink); border-radius: 999px; padding: 12px 26px; font-size: 21px;
+  background: var(--tomato); color: #fff; box-shadow: var(--shadow); text-shadow: 2px 2px 0 var(--ink); white-space: nowrap;
 }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-.btn.alt { background: var(--sky); }
-.btn.ghost { background: var(--paper); color: var(--ink); text-shadow: none; font-size: 17px; padding: 9px 18px; }
-.btn:disabled { background: #cfc8bb; text-shadow: none; color: #777; }
+.btn.ok { background: #19c46a; }
+.center { text-align: center; }
+.row-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.foot { text-align: center; font-size: 12.5px; opacity: .7; margin-top: 18px; line-height: 1.6; }
+small.term { display: block; font-size: 12.5px; opacity: .7; margin-top: 6px; line-height: 1.5; }
 
 /* ---------- home ---------- */
-.logo { text-align: center; margin: 18px 0 6px; }
+.logo { text-align: center; margin: 14px 0 4px; }
 .logo h1 {
-  font-size: clamp(56px, 16vw, 96px); margin: 0; line-height: 1; color: var(--tomato);
-  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--ink);
-  letter-spacing: 4px; transform: rotate(-3deg); display: inline-block;
+  font-size: clamp(56px, 16vw, 92px); margin: 0; line-height: 1; color: var(--tomato); -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill; text-shadow: 6px 6px 0 var(--ink); letter-spacing: 4px; transform: rotate(-3deg); display: inline-block;
 }
-.logo .tag {
-  display: inline-block; margin-top: 16px; background: var(--paper); border: 3px solid var(--ink);
-  border-radius: 999px; padding: 6px 16px; font-size: 18px; box-shadow: var(--shadow); transform: rotate(1.5deg);
-}
-.hero { font-size: 64px; text-align: center; margin: 14px 0 4px; }
-.hero span { display: inline-block; animation: bob 1.2s ease-in-out infinite; }
-.hero span:nth-child(2) { animation-delay: .15s; } .hero span:nth-child(3) { animation-delay: .3s; } .hero span:nth-child(4) { animation-delay: .45s; }
-@keyframes bob { 50% { transform: translateY(-10px) rotate(-6deg); } }
-.how { margin: 16px auto; max-width: 560px; }
-.how ol { margin: 4px 0 0; padding-left: 1.4em; font-size: 17px; line-height: 1.7; }
-.center { text-align: center; }
-.row-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
-
-/* ---------- gear ---------- */
-h2.title { font-size: 28px; margin: 4px 0 10px; text-align: center; text-shadow: 3px 3px 0 var(--paper); }
-.budget {
-  position: sticky; top: 8px; z-index: 5; display: flex; align-items: center; gap: 10px; justify-content: space-between;
-  margin-bottom: 14px; padding: 10px 14px;
-}
-.coins { font-size: 22px; letter-spacing: 2px; }
-.coins i { font-style: normal; opacity: .22; }
-.coins .left { display: block; font-size: 14px; letter-spacing: 0; }
-#go { white-space: nowrap; }
-.over { color: var(--tomato); }
-.slot { margin-bottom: 14px; }
-.slot h3 { margin: 0 0 4px; font-size: 20px; }
-.slot .who { font-size: 13px; opacity: .7; }
-.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
-.opts.two { grid-template-columns: repeat(2, 1fr); }
-.opt {
-  border: 3px solid var(--ink); border-radius: 14px; background: #fff; padding: 10px 8px; text-align: center;
-  box-shadow: 3px 3px 0 var(--ink); position: relative; transition: transform .1s;
-}
-.opt .emo { font-size: 30px; }
-.opt b { display: block; font-size: 16px; margin: 2px 0; font-weight: normal; }
-.opt small { display: block; font-size: 12.5px; line-height: 1.35; opacity: .8; }
-.opt .cost { position: absolute; top: -10px; right: -8px; background: var(--sun); border: 2px solid var(--ink); border-radius: 999px; font-size: 12px; padding: 1px 7px; }
-.opt.sel { background: var(--mint); transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 5px 5px 0 var(--ink); }
-.toggle { margin-top: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
-.sw { width: 54px; height: 30px; border: 3px solid var(--ink); border-radius: 999px; background: #ddd; position: relative; flex: none; }
-.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); transition: left .15s; }
-.sw.on { background: var(--mint); } .sw.on::after { left: 26px; }
-.meter { margin-top: 6px; }
-.bar { display: flex; height: 26px; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; background: #fff; }
-.bar div { height: 100%; transition: width .3s; }
-.c-tx { background: var(--sky); } .c-k { background: var(--grape); } .c-d { background: var(--peach); }
-.legend { display: flex; gap: 12px; font-size: 13px; margin: 6px 0 2px; flex-wrap: wrap; }
-.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 3px; margin-right: 4px; vertical-align: -2px; background: var(--c); }
-.mrow { display: grid; grid-template-columns: 64px 1fr 70px; gap: 8px; align-items: center; margin: 6px 0; font-size: 14px; }
-.mrow .ms { text-align: right; }
+.logo .tag { display: inline-block; margin-top: 14px; background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-size: 18px; box-shadow: var(--shadow); transform: rotate(1.5deg); }
+.story { margin: 18px auto 0; max-width: 560px; font-size: 18px; line-height: 1.75; }
+.story .pipe { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 30px; margin: 6px 0 10px; flex-wrap: wrap; }
+.story .pipe i { font-style: normal; font-size: 18px; opacity: .5; }
+.bob { display: inline-block; animation: bob 1.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(-6deg); } }
 
 /* ---------- game ---------- */
-.hud { display: flex; gap: 10px; justify-content: space-between; align-items: stretch; }
-.hud .card { padding: 8px 12px; flex: 1; text-align: center; }
-.hud .big { font-size: 28px; line-height: 1.1; }
-.hud .lbl { font-size: 12px; opacity: .7; }
-.money.up { animation: jump .3s; } @keyframes jump { 50% { transform: scale(1.25); } }
-.burst {
-  margin: 10px 0 0; text-align: center; font-size: 20px; padding: 6px; border-radius: 14px; border: 3px solid var(--ink);
-  background: var(--tomato); color: #fff; text-shadow: 2px 2px 0 var(--ink); display: none; animation: shake .4s infinite;
-}
-.burst.on { display: block; }
-@keyframes shake { 25% { transform: rotate(-1deg); } 75% { transform: rotate(1deg); } }
-.board { margin-top: 12px; position: relative; overflow: hidden; text-align: center; padding: 14px 12px 10px; }
-.board .sym { font-size: 15px; opacity: .75; }
-.price { font-size: clamp(54px, 15vw, 84px); line-height: 1.05; margin: 2px 0; font-variant-numeric: tabular-nums; }
-.price.deal { color: #0a8f47; animation: wob .35s infinite; }
-@keyframes wob { 50% { transform: scale(1.08) rotate(-2deg); } }
-.stamp {
-  position: absolute; top: 12px; right: 12px; transform: rotate(12deg); font-size: 22px; padding: 4px 12px;
-  border: 3px solid var(--ink); border-radius: 10px; background: var(--sun); display: none;
-}
-.stamp.on { display: block; animation: slam .25s ease-out; }
-@keyframes slam { from { transform: rotate(12deg) scale(2.4); opacity: 0; } }
-.status { min-height: 30px; font-size: 18px; margin-top: 4px; }
-canvas { width: 100%; height: 90px; display: block; margin-top: 6px; }
-.bots { display: flex; gap: 8px; margin-top: 12px; }
-.bot { flex: 1; text-align: center; padding: 6px 4px; }
-.bot .f { font-size: 30px; display: inline-block; }
-.bot .f.go { animation: dash .5s; }
-@keyframes dash { 40% { transform: translateX(14px) rotate(15deg) scale(1.3); } }
-.bot .n { font-size: 13px; }
-.bot .s { font-size: 15px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.top .lv { font-size: 20px; }
+.dots { display: flex; gap: 3px; font-size: 19px; flex-wrap: wrap; justify-content: flex-end; }
+.goal { font-size: 14px; opacity: .75; margin-top: 2px; }
+.tracks { margin-top: 10px; padding: 10px 10px 6px; }
+.lane { display: grid; grid-template-columns: 54px 1fr; gap: 6px; align-items: center; margin-bottom: 8px; }
+.who { text-align: center; line-height: 1; position: relative; }
+.who .f { font-size: 30px; display: inline-block; }
+.who small { display: block; font-size: 12px; margin-top: 2px; }
+.who .f.go { animation: grabAnim .6s; }
+@keyframes grabAnim { 30% { transform: scale(1.5) rotate(-12deg); } }
+.bubble { position: absolute; left: 26px; top: -14px; background: #fff; border: 2px solid var(--ink); border-radius: 10px; font-size: 12px; padding: 1px 6px; white-space: nowrap; display: none; z-index: 3; }
+.bubble.on { display: block; animation: pop .2s; }
+.track { position: relative; height: 46px; display: flex; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; }
+.lane.me .track { height: 58px; }
+.seg { position: relative; display: flex; align-items: center; justify-content: center; font-size: 20px; border-right: 2px dashed rgba(35,32,28,.35); }
+.seg:last-child { border-right: none; }
+.seg.road { width: 40%; background: var(--road); }
+.seg.road.jam { background: repeating-linear-gradient(45deg, #ffb3a6 0 10px, #ffd1c9 10px 20px); }
+.seg.toll { width: 20%; background: #e9e1ff; }
+.seg.toll.etc { background: #c9f3db; }
+.seg.unpack { width: 22%; background: #ffe5d4; }
+.seg.scr { width: 18%; background: #e2f6ff; }
+.seg .lbl { position: absolute; bottom: 1px; left: 0; right: 0; text-align: center; font-size: 10px; opacity: .65; line-height: 1; }
+.lane:not(.me) .seg .lbl { display: none; }
+.seg .ic { opacity: .55; }
+.pkg { position: absolute; top: 50%; left: 2%; transform: translate(-50%, -50%); font-size: 26px; z-index: 2; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.35)); }
+.pkg.small { font-size: 17px; }
+.pkg.fall { animation: fall .5s forwards; }
+@keyframes fall { to { transform: translate(-50%, 40%) scale(.2) rotate(200deg); opacity: 0; } }
+.hole { position: absolute; top: 50%; left: 18%; transform: translate(-50%, -50%); font-size: 22px; display: none; z-index: 1; }
+.hole.on { display: block; }
+.legend2 { display: flex; justify-content: space-between; font-size: 11.5px; opacity: .7; padding: 0 4px 4px 60px; }
+
+.board { margin-top: 12px; text-align: center; padding: 12px; }
+.screenmsg { font-size: 18px; min-height: 28px; line-height: 1.5; }
+.price { font-size: clamp(46px, 13vw, 72px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.price.deal, .price.ghost { color: #0a8f47; animation: wob .35s infinite; }
+@keyframes wob { 50% { transform: scale(1.07) rotate(-2deg); } }
 .grab {
-  display: block; width: 100%; margin-top: 14px; font-size: 44px; padding: 18px 0; border-radius: 24px;
-  background: var(--tomato); color: #fff; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
-  text-shadow: 3px 3px 0 var(--ink); touch-action: manipulation;
+  display: block; width: 100%; margin-top: 12px; font-size: 44px; padding: 16px 0; border-radius: 24px; background: #bdb5a6; color: #fff;
+  border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); text-shadow: 3px 3px 0 var(--ink); touch-action: manipulation;
 }
 .grab.hot { background: #19c46a; animation: wob .35s infinite; }
 .grab:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
-.feed { margin-top: 12px; font-size: 14.5px; line-height: 1.55; padding: 8px 12px; min-height: 92px; }
-.feed div { animation: pop .2s; }
-.mylat { font-size: 13px; margin-top: 10px; padding: 8px 12px; }
-.float { position: fixed; pointer-events: none; font-size: 34px; z-index: 30; text-shadow: 2px 2px 0 var(--ink); color: #fff; animation: up 0.9s ease-out forwards; }
+.shake { animation: shk .3s; } @keyframes shk { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.mygear { margin-top: 12px; font-size: 14px; padding: 8px 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; background: #fff; }
+.chip.up { background: var(--mint); }
+.float { position: fixed; pointer-events: none; font-size: 36px; z-index: 30; text-shadow: 2px 2px 0 var(--ink); animation: up .9s ease-out forwards; }
 @keyframes up { to { transform: translateY(-90px) scale(1.3); opacity: 0; } }
-.count { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 40; background: rgba(35,32,28,.35); }
-.count.on { display: flex; }
-.count span { font-size: 140px; color: var(--sun); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 8px 8px 0 var(--ink); animation: slam .4s; }
 
-/* ---------- result ---------- */
-.rank { font-size: 46px; text-align: center; margin: 6px 0; }
-.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
-.stats .card { padding: 10px; text-align: center; }
-.stats .big { font-size: 30px; }
-.lesson { margin-top: 12px; background: #fff; }
-.lesson h3 { margin: 0 0 6px; font-size: 20px; }
-.lesson p { margin: 6px 0; font-size: 16px; line-height: 1.6; }
-.lesson .tip { background: var(--sun); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; }
-.lb { margin-top: 12px; }
-.lb table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-.lb td { padding: 5px 4px; border-bottom: 2px dashed rgba(35,32,28,.25); }
-.lb td:last-child { text-align: right; }
-.foot { text-align: center; font-size: 12.5px; opacity: .7; margin-top: 18px; line-height: 1.6; }
-input.name { font-family: inherit; font-size: 18px; padding: 8px 12px; border: 3px solid var(--ink); border-radius: 12px; width: 180px; text-align: center; background: #fff; }
+/* ---------- modal ---------- */
+.modal { position: fixed; inset: 0; background: rgba(35,32,28,.45); display: none; align-items: center; justify-content: center; z-index: 50; padding: 14px; }
+.modal.on { display: flex; }
+.modal .card { max-width: 520px; width: 100%; max-height: 92vh; overflow-y: auto; animation: pop .25s; }
+.modal h2 { margin: 0 0 6px; font-size: 26px; text-align: center; }
+.modal p { font-size: 17px; line-height: 1.7; margin: 8px 0; }
+.big-emo { font-size: 60px; text-align: center; line-height: 1.2; }
+.versus { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 50px; }
+.versus b { font-size: 24px; }
+.cmp { margin: 10px 0; }
+.cmp .r { display: grid; grid-template-columns: 76px 1fr; gap: 6px; align-items: center; margin: 6px 0; font-size: 14px; padding: 2px 4px; }
+.cmp .r.hl { background: #fff3b0; border-radius: 10px; outline: 2px solid var(--ink); }
+.cmp .bars .b { display: flex; align-items: center; gap: 6px; margin: 2px 0; font-size: 12px; white-space: nowrap; }
+.cmp .bars i { display: block; height: 14px; border: 2px solid var(--ink); border-radius: 6px; flex: none; }
+.cmp .me { background: var(--tomato); color: #fff; }
+.cmp .rv { background: var(--sky); }
+.upcard { margin-top: 10px; background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 12px; text-align: center; box-shadow: 3px 3px 0 var(--ink); }
+.upcard .e { font-size: 48px; }
+.upcard b { font-size: 22px; display: block; }
+.upcard .gift { display: inline-block; background: var(--sun); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px; font-size: 13px; margin-bottom: 4px; }
+.why { background: var(--sun); border: 2px solid var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 16px; line-height: 1.6; margin-top: 8px; }
+.recap { text-align: left; }
+.recap .it { display: grid; grid-template-columns: 46px 1fr; gap: 8px; align-items: start; margin: 10px 0; }
+.recap .it .e { font-size: 34px; text-align: center; }
+.recap .it b { font-size: 17px; }
 
 @media (max-width: 520px) {
-  .opts { grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
-  .opt { padding: 8px 4px; } .opt .emo { font-size: 24px; } .opt b { font-size: 14px; } .opt small { font-size: 11px; }
-  .hud .big { font-size: 22px; }
-  .coins { font-size: 18px; letter-spacing: 0; }
-  .stamp { top: 30px; right: 6px; font-size: 17px; padding: 2px 9px; }
-  .board .sym { font-size: 13px; }
+  .lane { grid-template-columns: 44px 1fr; }
+  .who .f { font-size: 25px; }
+  .legend2 { padding-left: 50px; }
+  .seg { font-size: 17px; }
   .grab { font-size: 38px; }
 }
 </style>
@@ -186,485 +141,357 @@ input.name { font-family: inherit; font-size: 18px; padding: 8px 12px; border: 3
 
 <!-- ================= HOME ================= -->
 <section id="home" class="screen on">
-  <div class="logo"><h1>搶單王</h1><br><span class="tag">選擇權行情搶單大作戰</span></div>
-  <div class="hero"><span>🧑‍💼</span><span>💨</span><span>📈</span><span>💰</span></div>
-  <div class="card how">
-    <b style="font-size:19px">怎麼玩</b>
-    <ol>
-      <li>你是交易員，看板上的選擇權價格一直在跳。</li>
-      <li>價格變<b style="color:#0a8f47">綠色特價</b>時，趕快按「搶！」</li>
-      <li>對手是三隻電腦交易員，誰先按到誰賺。</li>
-      <li>重點是：<b>你看到的行情會晚一點點</b>，晚多少由你開局選的裝備決定。</li>
-    </ol>
-    <p style="margin:8px 0 0;font-size:16px">🎯 挑戰：用 6 枚金幣，組出打敗三隻動物的裝備！</p>
+  <div class="logo"><h1>搶單王</h1><br><span class="tag">特價包裹大作戰</span></div>
+  <div class="card story">
+    <div class="pipe"><span class="bob">🏦</span><i>→</i>🛣️<i>→</i>🚧<i>→</i>📭<i>→</i>🖥️<i>→</i><span class="bob">🧑‍💼</span></div>
+    交易所偶爾會丟出一個<b>特價包裹</b> 📦<br>
+    包裹要經過公路、收費站、拆包裹，<b>送到你的螢幕，你才看得到特價</b>。<br>
+    看到了就按「搶！」，比動物們先按就贏！<br>
+    <span style="font-size:15px;opacity:.75">每一關都會拿到升級道具，想辦法讓你的包裹更快到。</span>
   </div>
-  <div class="row-btns"><button class="btn" id="toGear">選裝備開始 ▶</button></div>
+  <div class="row-btns"><button class="btn" id="startBtn">開始闖關 ▶</button></div>
   <p class="foot">金融科技期末專題 Demo<br>低延遲選擇權行情處理：從 OPRA 發送、Kernel Bypass 接收到 DotStar 解碼</p>
-</section>
-
-<!-- ================= GEAR ================= -->
-<section id="gear" class="screen">
-  <h2 class="title">🛠️ 選你的裝備</h2>
-  <div class="card budget">
-    <div><div style="font-size:13px;opacity:.7">預算 6 枚金幣</div><div class="coins" id="coins"></div></div>
-    <button class="btn" id="go" style="font-size:18px;padding:10px 20px">開搶 ▶</button>
-  </div>
-
-  <div class="card slot">
-    <h3>📦 行情格式 <span class="who">交易所怎麼把報價打包送出來</span></h3>
-    <div class="opts" id="o-fmt"></div>
-    <div class="toggle" id="resetRow"><div class="sw on" id="sw"></div><span id="swText">每個封包重設「同上」（多花 1% 頻寬，漏包時不會讀錯價格）</span></div>
-  </div>
-  <div class="card slot">
-    <h3>📡 收封包 <span class="who">封包怎麼進到你的程式</span></h3>
-    <div class="opts two" id="o-recv"></div>
-  </div>
-  <div class="card slot">
-    <h3>🧠 解碼器 <span class="who">怎麼把 bytes 變回價格</span></h3>
-    <div class="opts" id="o-dec"></div>
-  </div>
-
-  <div class="card meter">
-    <b>⏱️ 你的行情會晚多少</b>
-    <div class="legend"><span style="--c:var(--sky)">傳輸</span><span style="--c:var(--grape)">收封包</span><span style="--c:var(--peach)">解碼</span></div>
-    <div class="mrow"><span>平常</span><div class="bar" id="barN"></div><span class="ms" id="msN"></span></div>
-    <div class="mrow"><span>⚡ 爆量</span><div class="bar" id="barB"></div><span class="ms" id="msB"></span></div>
-    <div style="font-size:12.5px;opacity:.7;margin-top:4px">爆量時大家同時搶頻寬，訊息越大排隊越久。對手從特價出現到按下去，大約要 370 到 880 ms。</div>
-  </div>
-  <div class="row-btns"><button class="btn ghost" id="backHome">◀ 回首頁</button></div>
 </section>
 
 <!-- ================= GAME ================= -->
 <section id="game" class="screen">
-  <div class="hud">
-    <div class="card"><div class="lbl">剩下</div><div class="big" id="time">45</div></div>
-    <div class="card"><div class="lbl">你的獲利</div><div class="big money" id="money">$0</div></div>
-    <div class="card"><div class="lbl">行情延遲</div><div class="big" id="latNow">0</div></div>
+  <div class="top">
+    <div><div class="lv" id="lvName"></div><div class="goal" id="goal"></div></div>
+    <div class="dots" id="dots"></div>
   </div>
-  <div class="burst" id="burst">⚡ 行情爆量！頻寬塞車中 ⚡</div>
+  <div class="card tracks">
+    <div id="lanes"></div>
+  </div>
   <div class="card board">
-    <div class="sym">📄 TXO 台指選擇權　買權 23000　賣價</div>
-    <div class="price" id="price">125.50</div>
-    <div class="stamp" id="stamp">特價！</div>
-    <div class="status" id="status">等待行情⋯</div>
-    <canvas id="chart" width="700" height="180"></canvas>
+    <div class="screenmsg" id="msg">等待特價包裹⋯</div>
+    <div class="price" id="price">－</div>
   </div>
   <button class="grab" id="grab">搶！</button>
-  <div class="bots" id="bots"></div>
-  <div class="card feed" id="feed"></div>
-  <div class="card mylat" id="mylat"></div>
+  <div class="card mygear" id="mygear"></div>
 </section>
 
-<!-- ================= RESULT ================= -->
-<section id="result" class="screen">
-  <h2 class="title">🏁 收盤！</h2>
-  <div class="card center">
-    <div class="rank" id="rank"></div>
-    <div id="rankText" style="font-size:18px"></div>
-  </div>
-  <div class="stats">
-    <div class="card"><div class="lbl">搶到</div><div class="big" id="sWin">0</div></div>
-    <div class="card"><div class="lbl">被搶走</div><div class="big" id="sLost">0</div></div>
-    <div class="card"><div class="lbl">還沒看到就沒了</div><div class="big" id="sUnseen">0</div></div>
-    <div class="card"><div class="lbl">買到假特價</div><div class="big" id="sFake">0</div></div>
-  </div>
-  <div class="card">
-    <b>⏱️ 你的延遲拆解</b>
-    <div class="legend"><span style="--c:var(--sky)">傳輸</span><span style="--c:var(--grape)">收封包</span><span style="--c:var(--peach)">解碼</span></div>
-    <div class="mrow"><span>平常</span><div class="bar" id="rbarN"></div><span class="ms" id="rmsN"></span></div>
-    <div class="mrow"><span>⚡ 爆量</span><div class="bar" id="rbarB"></div><span class="ms" id="rmsB"></span></div>
-  </div>
-  <div class="card lesson" id="lesson"></div>
-  <div class="card lb">
-    <b>🏆 這台裝置的排行榜</b>
-    <div style="margin:8px 0" class="center"><input class="name" id="name" maxlength="10" placeholder="你的名字"> <button class="btn ghost" id="save">登記</button></div>
-    <table id="lbt"></table>
-  </div>
-  <div class="row-btns">
-    <button class="btn" id="again">同裝備再玩</button>
-    <button class="btn alt" id="regear">換裝備</button>
-  </div>
-  <p class="foot">遊戲中的延遲依本組實驗的相對大小放大成人類感覺得到的毫秒數<br>真實系統是微秒等級，詳見期末報告第 5 章</p>
-</section>
-
-<div class="count" id="count"><span id="countN">3</span></div>
+<div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
 
 <script>
 'use strict';
-// ------------------------------------------------------------ gear data
-// 訊息大小（bytes／則）取自實驗：ASCII 51.62、固定長度 21.00、FAST 8.61、FAST 每封包重設 8.70
-// 解碼時間依實驗 µs × 200 放大：固定長度 0.10→20、FAST 逐 byte 0.89→178、FAST Regex 1.37→274、ASCII Regex 0.85→170
-// DotStar 用論文 [1] 的 150 到 300 ns 估計
-const FMT = {
-  ascii: { emo: '📜', name: 'ASCII 文字', cost: 0, bytes: 51.62, desc: '每欄都寫名字，好讀但最肥 51.6 bytes' },
-  fixed: { emo: '🧱', name: '固定長度', cost: 1, bytes: 21.00, desc: '欄位位置固定，21 bytes，解碼超快' },
-  fast:  { emo: '🗜️', name: 'FAST 壓縮', cost: 2, bytes: 8.61, desc: '壓到 8.6 bytes，但要逐欄判斷長度' },
+// ------------------------------------------------------------ 數值
+// 每一站的毫秒數依本組實驗的相對大小放大，讓人感覺得到：
+// 大紙箱＝ASCII 51.6 bytes，壓縮包＝FAST 8.6 bytes，約 1/6
+// 壓縮包自己拆比較久：FAST 要逐欄判斷長度，解碼比簡單格式慢好幾倍
+// 收費站＝作業系統 kernel，ETC＝Kernel Bypass
+const T = {
+  road: { big: 260, vac: 70 }, jamX: 3, resetExtra: 1,
+  toll: { normal: 380, etc: 30 },
+  unpack: { big: { hand: 200, robot: 80 }, vac: { hand: 420, robot: 70 } },
 };
-const RECV = {
-  kernel: { emo: '🐌', name: '一般網路', cost: 0, ms: 150, desc: '封包要先經過作業系統 kernel 再複製給你' },
-  bypass: { emo: '🚀', name: 'Kernel Bypass', cost: 3, ms: 15, desc: '網卡直接寫進程式記憶體（U-Net 的做法）' },
+function times(g, jam) {
+  const road = (T.road[g.box] + (g.box === 'vac' && g.reset ? T.resetExtra : 0)) * (jam ? T.jamX : 1);
+  const toll = g.etc ? T.toll.etc : T.toll.normal;
+  const unpack = T.unpack[g.box][g.robot ? 'robot' : 'hand'];
+  return { road, toll, unpack, total: road + toll + unpack };
+}
+
+const BOTS = {
+  turtle:  { f: '🐢', n: '阿龜', react: 750, gear: { box: 'big', etc: false, robot: false, reset: true }, line: '裝備跟你一樣，只是反應比較慢。' },
+  fox:     { f: '🦊', n: '小狐', react: 480, gear: { box: 'big', etc: true, robot: false, reset: true }, line: '小狐辦了 ETC，收費站不用停下來。' },
+  leopard: { f: '🐆', n: '阿豹', react: 470, gear: { box: 'vac', etc: true, robot: true, reset: true }, line: '阿豹的包裹是真空壓縮的，還有拆包機器人。' },
 };
-const DEC = {
-  loop:    { emo: '🔁', name: '逐 byte 迴圈', cost: 0, desc: '一個一個 byte 讀，最陽春' },
-  regex:   { emo: '🔎', name: 'Regex', cost: 1, desc: '先用 Regex 切欄位再還原' },
-  dotstar: { emo: '⭐', name: 'DotStar 狀態機', cost: 3, desc: '規則編譯成狀態機，掃一次全解完' },
+
+const UPS = {
+  etc: {
+    e: '🚀', name: 'ETC 專用道',
+    line: '收費站不用停下來排隊繳費，包裹直接衝進你的電腦。',
+    term: '專題術語：Kernel Bypass（U-Net）。封包不經過作業系統 kernel，網卡直接寫進程式的記憶體。',
+  },
+  vac: {
+    e: '🗜️', name: '真空壓縮包',
+    line: '把包裹壓到原本的 1/6，塞車時也跑得快。',
+    term: '專題術語：FAST 壓縮。每則行情從 51.6 bytes 壓到 8.6 bytes，跟上一則一樣的欄位只寫「同上」。',
+  },
+  robot: {
+    e: '🤖', name: '拆包機器人',
+    line: '照著規則一口氣掃過去，壓縮包也能馬上拆完。',
+    term: '專題術語：DotStar。把 Regex 規則編譯成狀態機，資料從頭掃一次就解完。',
+  },
+  reset: {
+    e: '🏷️', name: '每箱寫清楚',
+    line: '每一箱都把資料寫完整，不靠「同上」，前一箱掉了也不會看錯。',
+    term: '專題術語：每個封包重設 FAST 參考值。只多用 1% 頻寬，實驗中解錯的訊息從 317 則變成 0。',
+  },
 };
-const DEC_MS = {
-  ascii: { loop: 200, regex: 170, dotstar: 60 },
-  fast:  { loop: 178, regex: 274, dotstar: 40 },
-  fixed: { loop: 20, regex: 20, dotstar: 20 },
-};
-const TX_NORMAL = 2, TX_BURST = 14;           // 每 byte 幾 ms
-const BUDGET = 6, ROUND = 45000, BURST_FROM = 15000, BURST_TO = 26000;
-const BOTS = [
-  { id: 'cheetah', f: '🐆', n: '阿豹', mean: 430, jit: 60, p: 0.6 },
-  { id: 'fox',     f: '🦊', n: '小狐', mean: 580, jit: 80, p: 0.75 },
-  { id: 'turtle',  f: '🐢', n: '阿龜', mean: 780, jit: 100, p: 0.9 },
+
+const LEVELS = [
+  { name: '第 1 關　新手上路', rivals: ['turtle'], deals: 5, need: 3, jam: () => false, holes: [], ups: [],
+    intro: '先跟阿龜練習！看你的包裹 📦 跑到最右邊的螢幕 🖥️，價格變綠色就趕快按「搶！」' },
+  { name: '第 2 關　小狐有 ETC', rivals: ['fox'], deals: 5, need: 3, jam: () => false, holes: [], ups: ['etc'],
+    intro: '小狐辦了 ETC，收費站直接衝過去。注意看你的包裹卡在哪裡！' },
+  { name: '第 3 關　大塞車', rivals: ['leopard'], deals: 5, need: 3, jam: () => true, holes: [], ups: ['vac', 'robot'],
+    intro: '行情爆量，公路大塞車 🚗🚗🚗　包裹越大跑越慢！' },
+  { name: '第 4 關　路上有坑洞', rivals: ['leopard'], deals: 6, need: 3, jam: () => false, holes: [1, 4], ups: ['reset'],
+    intro: '公路上有坑洞 🕳️，有些包裹會掉進去。你看到的特價，一定是真的嗎？' },
+  { name: '最終關　搶單王爭霸', rivals: ['turtle', 'fox', 'leopard'], deals: 6, need: 3, jam: i => i === 2 || i === 3, holes: [4], ups: [],
+    intro: '三隻動物全部到齊，還會塞車和遇到坑洞。拿出你全部的裝備！' },
 ];
 
-const S = { fmt: 'ascii', reset: false, recv: 'kernel', dec: 'loop' };
+// ------------------------------------------------------------ 狀態
+const P = { box: 'big', etc: false, robot: false, reset: false };
+let lvIdx = 0, upsGiven = {}, D = null, L = null;
 const $ = id => document.getElementById(id);
 const rand = (a, b) => a + Math.random() * (b - a);
+const now = () => performance.now();
 
-function spent() { return FMT[S.fmt].cost + RECV[S.recv].cost + DEC[S.dec].cost; }
-function lat(burst) {
-  const bytes = FMT[S.fmt].bytes + (S.fmt === 'fast' && S.reset ? 0.09 : 0);
-  const tx = bytes * (burst ? TX_BURST : TX_NORMAL);
-  const k = RECV[S.recv].ms;
-  const d = DEC_MS[S.fmt][S.dec];
-  return { tx, k, d, total: tx + k + d };
-}
-
-// ------------------------------------------------------------ screens
-function show(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-  window.scrollTo(0, 0);
-}
-$('toGear').onclick = () => { show('gear'); renderGear(); };
-$('backHome').onclick = () => show('home');
-
-function optHTML(key, o, sel) {
-  return `<button class="opt${sel ? ' sel' : ''}" data-k="${key}"><span class="cost">${o.cost ? '🪙'.repeat(o.cost) : '免費'}</span>
-    <div class="emo">${o.emo}</div><b>${o.name}</b><small>${o.desc}</small></button>`;
-}
-function renderGear() {
-  for (const [slot, data] of [['fmt', FMT], ['recv', RECV], ['dec', DEC]]) {
-    const box = $('o-' + slot);
-    box.innerHTML = Object.entries(data).map(([k, o]) => optHTML(k, o, S[slot] === k)).join('');
-    box.querySelectorAll('.opt').forEach(b => b.onclick = () => { S[slot] = b.dataset.k; blip(520, .05); renderGear(); });
-  }
-  $('resetRow').style.display = S.fmt === 'fast' ? 'flex' : 'none';
-  $('sw').classList.toggle('on', S.reset);
-  const used = spent(), left = BUDGET - used;
-  $('coins').innerHTML = used > BUDGET
-    ? `<span class="over">超支 ${used - BUDGET} 枚！</span>`
-    : '🪙'.repeat(left) + '<i>' + '🪙'.repeat(used) + '</i>' + ` <span class="left">還剩 ${left} 枚</span>`;
-  $('go').disabled = used > BUDGET;
-  drawBar('barN', 'msN', lat(false));
-  drawBar('barB', 'msB', lat(true));
-  if (S.fmt === 'fixed') $('o-dec').querySelectorAll('small').forEach(s => s.textContent = '固定長度直接讀，選哪個都一樣快');
-}
-$('sw').onclick = () => { S.reset = !S.reset; blip(600, .05); renderGear(); };
-const MAXMS = 1100;
-function drawBar(barId, msId, L) {
-  const w = v => Math.min(100, v / MAXMS * 100) + '%';
-  $(barId).innerHTML = `<div class="c-tx" style="width:${w(L.tx)}"></div><div class="c-k" style="width:${w(L.k)}"></div><div class="c-d" style="width:${w(L.d)}"></div>`;
-  $(msId).textContent = Math.round(L.total) + ' ms';
-}
-
-// ------------------------------------------------------------ sound
+// ------------------------------------------------------------ 音效
 let AC = null;
 function blip(freq, dur, type = 'square', vol = .05) {
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     const o = AC.createOscillator(), g = AC.createGain();
-    o.type = type; o.frequency.value = freq; g.gain.value = vol;
-    o.connect(g); g.connect(AC.destination); o.start();
-    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur);
-    o.stop(AC.currentTime + dur + .02);
+    o.type = type; o.frequency.value = freq; g.gain.value = vol; o.connect(g); g.connect(AC.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur); o.stop(AC.currentTime + dur + .02);
   } catch (e) {}
 }
-const win = () => { blip(660, .08); setTimeout(() => blip(990, .12), 70); };
-const lose = () => { blip(220, .18, 'sawtooth', .04); };
+const sWin = () => { blip(660, .08); setTimeout(() => blip(990, .12), 70); };
+const sLose = () => blip(200, .2, 'sawtooth', .04);
 
-// ------------------------------------------------------------ game state
-let G = null;
-const fair = () => G.base;
+// ------------------------------------------------------------ 畫面
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+function modal(html) { $('modalBody').innerHTML = html; $('modal').classList.add('on'); $('modalBody').scrollTop = 0; }
+function closeModal() { $('modal').classList.remove('on'); }
 
-function newGame() {
-  G = {
-    t0: 0, money: 0, base: 125.5, hist: [], ev: null, timers: [], over: false,
-    bot: Object.fromEntries(BOTS.map(b => [b.id, 0])),
-    st: { win: 0, lost: 0, unseen: 0, fake: 0, spam: 0, rts: [] }, lastSpam: 0,
-  };
-  $('feed').innerHTML = '';
-  $('money').textContent = '$0';
-  $('bots').innerHTML = BOTS.map(b => `<div class="card bot"><div class="f" id="bf-${b.id}">${b.f}</div><div class="n">${b.n}</div><div class="s" id="bs-${b.id}">$0</div></div>`).join('');
-  const L = lat(false);
-  $('mylat').innerHTML = `你的裝備：${FMT[S.fmt].emo} ${FMT[S.fmt].name}${S.fmt === 'fast' ? (S.reset ? '（每封包重設）' : '（同上一路延續）') : ''}　${RECV[S.recv].emo} ${RECV[S.recv].name}　${DEC[S.dec].emo} ${DEC[S.dec].name}`;
-  setPrice(G.base, false); setStatus('等待行情⋯');
-  $('stamp').classList.remove('on'); $('grab').classList.remove('hot');
-  $('latNow').textContent = Math.round(L.total);
-  show('game');
-  countdown(3);
+function laneHTML(id, f, n, g, me) {
+  return `<div class="lane${me ? ' me' : ''}">
+    <div class="who"><span class="f" id="f-${id}">${f}</span><small>${n}</small><span class="bubble" id="b-${id}"></span></div>
+    <div class="track">
+      <div class="seg road" id="road-${id}"><span class="ic">🛣️</span><span class="lbl">公路</span></div>
+      <div class="seg toll${g.etc ? ' etc' : ''}"><span class="ic">${g.etc ? '🚀' : '🚧'}</span><span class="lbl">${g.etc ? 'ETC 直接過' : '收費站排隊'}</span></div>
+      <div class="seg unpack"><span class="ic">${g.robot ? '🤖' : '✋'}</span><span class="lbl">${g.robot ? '機器人拆' : '自己拆'}</span></div>
+      <div class="seg scr"><span class="ic">🖥️</span><span class="lbl">螢幕</span></div>
+      <span class="hole" id="hole-${id}">🕳️</span>
+      <span class="pkg${g.box === 'vac' ? ' small' : ''}" id="pkg-${id}">${g.box === 'vac' ? '🗜️' : '📦'}</span>
+    </div></div>`;
 }
-function later(fn, ms) { const t = setTimeout(fn, ms); G.timers.push(t); return t; }
-function countdown(n) {
-  $('count').classList.add('on');
-  $('countN').textContent = n; $('countN').style.animation = 'none'; void $('countN').offsetWidth; $('countN').style.animation = '';
-  blip(n ? 440 : 880, .12);
-  if (n > 0) return setTimeout(() => countdown(n - 1), 700);
-  $('countN').textContent = '開盤！';
-  setTimeout(() => { $('count').classList.remove('on'); start(); }, 500);
+function renderLanes() {
+  $('lanes').innerHTML = laneHTML('me', '🧑‍💼', '你', P, true) + L.rivals.map(r => laneHTML(r, BOTS[r].f, BOTS[r].n, BOTS[r].gear, false)).join('');
 }
-function now() { return performance.now(); }
-function elapsed() { return now() - G.t0; }
-function inBurst() { const e = elapsed(); return e >= BURST_FROM && e < BURST_TO; }
-
-function start() {
-  G.t0 = now();
-  tick();
-  later(next, 1400);
-  G.ticker = setInterval(drift, 350);
+function renderGear() {
+  const c = (on, a, b) => `<span class="chip${on ? ' up' : ''}">${on ? a : b}</span>`;
+  $('mygear').innerHTML = '你的裝備：' + c(P.box === 'vac', '🗜️ 真空壓縮包', '📦 大紙箱') + c(P.etc, '🚀 ETC', '🚧 一般車道')
+    + c(P.robot, '🤖 拆包機器人', '✋ 自己拆') + (P.box === 'vac' ? c(P.reset, '🏷️ 每箱寫清楚', '📝 寫「同上」') : '');
 }
-function tick() {
-  if (G.over) return;
-  const left = Math.max(0, ROUND - elapsed());
-  $('time').textContent = Math.ceil(left / 1000);
-  const b = inBurst();
-  $('burst').classList.toggle('on', b);
-  $('latNow').textContent = Math.round(lat(b).total);
-  if (left <= 0) return end();
-  requestAnimationFrame(tick);
-}
-function drift() {
-  if (G.over) return;
-  G.base = Math.max(100, Math.min(150, G.base + rand(-.6, .6)));
-  if (!G.ev || G.ev.state !== 'visible') setPrice(G.base, false);
-  push(G.base, false);
-}
-function setPrice(p, deal) {
-  const el = $('price');
-  el.textContent = p.toFixed(2);
-  el.classList.toggle('deal', deal);
-}
-function setStatus(t) { $('status').innerHTML = t; }
-function feed(t) {
-  const d = document.createElement('div'); d.innerHTML = t;
-  const f = $('feed'); f.prepend(d);
-  while (f.children.length > 4) f.lastChild.remove();
-}
-function addMoney(v, x, y) {
-  G.money += v;
-  const m = $('money'); m.textContent = (G.money < 0 ? '-$' : '$') + Math.abs(G.money);
-  m.classList.remove('up'); void m.offsetWidth; m.classList.add('up');
-  floatText((v > 0 ? '+' : '') + v, x, y, v > 0 ? '#19c46a' : '#ff6b5b');
-}
-function floatText(t, x, y, c) {
-  const r = $('grab').getBoundingClientRect();
-  const d = document.createElement('div'); d.className = 'float'; d.textContent = t; d.style.color = c;
-  d.style.left = (x ?? r.left + r.width / 2 - 30) + 'px'; d.style.top = (y ?? r.top - 10) + 'px';
-  document.body.appendChild(d); setTimeout(() => d.remove(), 950);
-}
-function botScore(b, v) {
-  G.bot[b.id] += v;
-  $('bs-' + b.id).textContent = '$' + G.bot[b.id];
-  const f = $('bf-' + b.id); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+function score() { return L.res.filter(r => r === '✅').length - L.res.filter(r => r === '👻').length; }
+function renderDots() {
+  $('dots').innerHTML = L.res.concat(Array(L.deals - L.res.length).fill('⚪')).join('');
+  $('goal').textContent = `目標：搶到 ${L.need} 個（現在 ${Math.max(0, score())} 個）`;
 }
 
-// ------------------------------------------------------------ events
-function next() {
-  if (G.over) return;
-  const b = inBurst();
-  const L = lat(b);
-  const jitter = rand(.92, 1.08);
-  const fakeP = (S.fmt === 'fast' && !S.reset) ? (b ? .4 : .22) : 0;
-  const ev = { start: now(), L: L.total * jitter, burst: b, state: 'pending', fake: Math.random() < fakeP };
-  ev.dealPrice = G.base - rand(3, 6);
-  if (!ev.fake) {
-    let best = null;
-    for (const bot of BOTS) {
-      if (Math.random() > bot.p) continue;
-      const t = bot.mean + rand(-bot.jit, bot.jit);
-      if (!best || t < best.t) best = { t, bot };
+// ------------------------------------------------------------ 關卡流程
+$('startBtn').onclick = () => { lvIdx = 0; upsGiven = {}; Object.assign(P, { box: 'big', etc: false, robot: false, reset: false }); levelIntro(); };
+
+function levelIntro() {
+  const lv = LEVELS[lvIdx];
+  L = { ...lv, res: [], i: 0, stats: [], ghostSeen: 0 };
+  D = null;
+  $('lvName').textContent = lv.name;
+  show('game'); renderLanes(); renderGear(); renderDots();
+  setScreen('等待特價包裹⋯', '－');
+  const rv = lv.rivals.map(r => BOTS[r]);
+  modal(`<h2>${lv.name}</h2>
+    <div class="versus">🧑‍💼<b>VS</b>${rv.map(b => b.f).join('')}</div>
+    <p>${lv.intro}</p>
+    ${rv.length === 1 ? `<p class="why">${rv[0].f} ${rv[0].n}：${rv[0].line}</p>` : ''}
+    <p style="font-size:15px;opacity:.75">這關有 ${lv.deals} 個特價包裹，搶到 ${lv.need} 個就過關。</p>
+    <div class="row-btns"><button class="btn" id="goBtn">GO！</button></div>`);
+  $('goBtn').onclick = () => { closeModal(); setTimeout(nextDeal, 600); };
+}
+
+function nextDeal() {
+  if (L.i >= L.deals) return endLevel();
+  const i = L.i, jam = L.jam(i), hole = L.holes.includes(i);
+  const lanes = [{ id: 'me', g: P }].concat(L.rivals.map(r => ({ id: r, g: BOTS[r].gear, bot: BOTS[r] })));
+  lanes.forEach(l => {
+    l.t = times(l.g, jam); l.arrive = l.t.total * rand(.95, 1.05);
+    if (l.bot) l.grabAt = l.arrive + l.bot.react + rand(-50, 50);
+    $('road-' + l.id).classList.toggle('jam', jam);
+    $('road-' + l.id).querySelector('.ic').textContent = jam ? '🚗🚙🚗' : '🛣️';
+    const p = $('pkg-' + l.id); p.classList.remove('fall'); p.style.left = '2%';
+    $('hole-' + l.id).classList.toggle('on', hole);
+    $('b-' + l.id).classList.remove('on');
+  });
+  D = { i, jam, hole, lanes, t0: now(), state: 'travel', done: false, tm: [] };
+  setScreen(jam ? '🚗 塞車中，包裹在路上⋯' : '📦 特價包裹送出了！', '－');
+  blip(520, .06, 'triangle', .04);
+  schedule();
+  requestAnimationFrame(frame);
+}
+
+// 包裹位置：公路 2–40%、收費站 40–60%、拆包裹 60–82%、到螢幕 88%
+function pos(l, e) {
+  const { road, toll, unpack, total } = l.t, k = l.arrive / total;
+  const a = road * k, b = (road + toll) * k, c = (road + toll + unpack) * k;
+  if (e < a) return 2 + 38 * e / a;
+  if (e < b) return 40 + 20 * (e - a) / (b - a);
+  if (e < c) return 60 + 22 * (e - b) / (c - b);
+  return 88;
+}
+
+// 畫面只負責移動包裹，狀態改變交給準時的計時器
+function frame() {
+  if (!D || D.done) return;
+  const e = now() - D.t0;
+  for (const l of D.lanes) {
+    const p = $('pkg-' + l.id);
+    if (D.hole) {
+      const dropAt = l.t.road * (l.arrive / l.t.total) * 16 / 38;   // 走到公路 18% 的坑洞
+      if (e >= dropAt) { if (!l.fell) { l.fell = true; p.style.left = '18%'; p.classList.add('fall'); } continue; }
     }
-    ev.botT = best ? best.t : Infinity; ev.bot = best && best.bot;
-  } else { ev.botT = Infinity; }
-  G.ev = ev;
-
-  // 對手比你的行情先到：在你畫面更新前就被搶走
-  if (ev.botT < ev.L) {
-    later(() => { ev.botDone = true; botScore(ev.bot, 100); }, ev.botT);
-    later(() => {
-      ev.state = 'gone'; G.st.unseen++;
-      flashStamp('晚了！');
-      setStatus(`你的行情現在才到，特價早被 ${ev.bot.f} ${ev.bot.n} 搶走了`);
-      feed(`💨 ${ev.bot.f} ${ev.bot.n} 搶走了，你的畫面晚了 ${Math.round(ev.L - ev.botT)} ms 才看到`);
-      lose(); push(ev.dealPrice, 'miss');
-      later(() => setStatus('等待行情⋯'), 1100);
-      later(next, gap(b));
-    }, ev.L);
+    p.style.left = pos(l, e) + '%';
+  }
+  requestAnimationFrame(frame);
+}
+function at(ms, fn) { D.tm.push(setTimeout(() => { if (D && !D.done) fn(); }, Math.max(0, ms - (now() - D.t0)))); }
+function schedule() {
+  const me = D.lanes[0];
+  if (D.hole) {
+    // 坑洞：真的特價包裹掉了。寫「同上」的壓縮包會照著舊資料，在你的螢幕顯示假特價
+    at(me.arrive, () => {
+      if (P.box === 'vac' && !P.reset) {
+        D.state = 'ghost'; D.seenAt = now(); setScreen('🎁 特價！快按！', price(), 'ghost'); hot(true); blip(880, .05, 'triangle', .04);
+        at(me.arrive + 1400, () => { setScreen('特價消失了⋯動物們怎麼都沒按？', '－'); finish('🕳️'); });
+      } else {
+        D.state = 'empty'; setScreen('🕳️ 包裹掉進坑洞了，這次沒有特價', '－');
+        at(me.arrive + 1100, () => finish('🕳️'));
+      }
+    });
     return;
   }
-  later(() => showDeal(ev), ev.L);
-}
-function gap(b) { return b ? rand(700, 1300) : rand(1300, 2400); }
-function showDeal(ev) {
-  if (G.over) return;
-  ev.state = 'visible'; ev.seenAt = now();
-  setPrice(ev.dealPrice, true);
-  $('stamp').textContent = '特價！'; $('stamp').classList.add('on');
-  $('grab').classList.add('hot');
-  setStatus('快按！');
-  blip(880, .05, 'triangle', .04);
-  const until = ev.fake ? 1300 : (ev.botT === Infinity ? 1500 : ev.botT - ev.L);
-  later(() => {
-    if (ev.state !== 'visible') return;
-    if (ev.fake) {
-      ev.state = 'gone';
-      setStatus('特價消失了'); feed('👻 剛剛那個特價，對手都沒理它⋯');
-    } else if (ev.bot) {
-      ev.state = 'gone'; G.st.lost++; botScore(ev.bot, 100);
-      setStatus(`被 ${ev.bot.f} ${ev.bot.n} 搶走了！`);
-      feed(`😭 ${ev.bot.f} ${ev.bot.n} 比你快，你看到後 ${Math.round(ev.botT - ev.L)} ms 內沒按到`);
-      lose();
-    } else {
-      ev.state = 'gone'; setStatus('特價消失了'); feed('⌛ 特價沒人搶，過期了');
+  const first = D.lanes.filter(l => l.bot).sort((a, b) => a.grabAt - b.grabAt)[0];
+  at(first.grabAt, () => {
+    const was = D.state;
+    D.state = 'gone'; D.by = first; botGrab(first);
+    if (was === 'visible') { setScreen(`😭 被 ${first.bot.f} ${first.bot.n} 搶走了！`, '－'); sLose(); finish('❌'); }
+    else setScreen(`${first.bot.f} ${first.bot.n} 搶到了！你的包裹還在路上⋯`, '－');
+  });
+  at(me.arrive, () => {
+    if (D.state === 'travel') {
+      D.state = 'visible'; D.seenAt = now(); D.price = price();
+      setScreen('🎁 特價！快按！', D.price, 'deal'); hot(true); blip(880, .05, 'triangle', .04);
+    } else if (D.state === 'gone') {
+      setScreen(`😵 你的包裹才剛到，特價早就被 ${D.by.bot.f} ${D.by.bot.n} 搶走了！`, '－');
+      sLose(); finish('❌');
     }
-    clearDeal(); push(ev.dealPrice, 'miss');
-    later(next, gap(ev.burst));
-  }, until);
-}
-function clearDeal() {
-  $('stamp').classList.remove('on'); $('grab').classList.remove('hot');
-  setPrice(G.base, false);
-  later(() => { if (!G.ev || G.ev.state !== 'visible') setStatus('等待行情⋯'); }, 1000);
-}
-function flashStamp(t) {
-  const s = $('stamp'); s.textContent = t; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
-  later(() => s.classList.remove('on'), 900);
-}
-
-function grab(e) {
-  if (e) e.preventDefault();
-  if (!G || G.over || !G.t0) return;
-  const ev = G.ev;
-  if (ev && ev.state === 'visible') {
-    ev.state = 'gone';
-    const rt = now() - ev.seenAt;
-    if (ev.fake) {
-      G.st.fake++; addMoney(-150);
-      setStatus('😱 是假特價！');
-      feed('👻 買到假特價 -150：FAST「同上」遇到漏包，你沿用了舊的欄位值，價格讀錯了');
-      lose();
-    } else {
-      G.st.win++; G.st.rts.push(rt); addMoney(100);
-      setStatus('🎉 搶到了！');
-      const lead = ev.botT === Infinity ? '' : `，比 ${ev.bot.f} 快 ${Math.round(ev.botT - ev.L - rt)} ms`;
-      feed(`🎉 搶到！行情延遲 ${Math.round(ev.L)} ms＋你的反應 ${Math.round(rt)} ms${lead}`);
-      win();
-    }
-    clearDeal(); push(ev.dealPrice, ev.fake ? 'fake' : 'win');
-    later(next, gap(ev.burst));
-  } else if (now() - G.lastSpam > 400) {
-    G.lastSpam = now(); G.st.spam++; addMoney(-10);
-    feed('🙅 沒有特價亂按，手續費 -10');
-    blip(180, .08, 'square', .03);
-  }
-}
-$('grab').addEventListener('pointerdown', grab);
-document.addEventListener('keydown', e => { if (e.code === 'Space' && $('game').classList.contains('on')) grab(e); });
-
-// ------------------------------------------------------------ chart
-function push(p, mark) {
-  G.hist.push({ p, mark });
-  if (G.hist.length > 70) G.hist.shift();
-  drawChart();
-}
-function drawChart() {
-  const c = $('chart'), x = c.getContext('2d'), W = c.width, H = c.height;
-  x.clearRect(0, 0, W, H);
-  const h = G.hist; if (h.length < 2) return;
-  const ps = h.map(d => d.p), lo = Math.min(...ps) - 1, hi = Math.max(...ps) + 1;
-  const X = i => 10 + i * (W - 20) / 69, Y = p => H - 12 - (p - lo) / (hi - lo) * (H - 24);
-  x.lineWidth = 5; x.lineJoin = 'round'; x.strokeStyle = '#23201c';
-  x.beginPath(); h.forEach((d, i) => i ? x.lineTo(X(i), Y(d.p)) : x.moveTo(X(i), Y(d.p))); x.stroke();
-  x.lineWidth = 2.5; x.strokeStyle = '#7fd3f5'; x.stroke();
-  h.forEach((d, i) => {
-    if (!d.mark) return;
-    x.beginPath(); x.arc(X(i), Y(d.p), 9, 0, 7);
-    x.fillStyle = { win: '#19c46a', miss: '#ffb38a', fake: '#9b7bff' }[d.mark];
-    x.fill(); x.lineWidth = 3; x.strokeStyle = '#23201c'; x.stroke();
   });
 }
-
-// ------------------------------------------------------------ end
-function end() {
-  G.over = true;
-  G.timers.forEach(clearTimeout); clearInterval(G.ticker);
-  $('burst').classList.remove('on');
-  blip(523, .1); setTimeout(() => blip(659, .1), 120); setTimeout(() => blip(784, .2), 240);
-  const all = [{ n: '你', f: '🧑‍💼', s: G.money, me: true }, ...BOTS.map(b => ({ n: b.n, f: b.f, s: G.bot[b.id] }))].sort((a, b) => b.s - a.s);
-  const place = all.findIndex(a => a.me) + 1;
-  $('rank').textContent = ['', '🥇 第 1 名', '🥈 第 2 名', '🥉 第 3 名', '🐣 第 4 名'][place];
-  $('rankText').innerHTML = `你賺了 <b>$${G.money}</b>　｜　` + all.filter(a => !a.me).map(a => `${a.f} $${a.s}`).join('　');
-  $('sWin').textContent = G.st.win; $('sLost').textContent = G.st.lost;
-  $('sUnseen').textContent = G.st.unseen; $('sFake').textContent = G.st.fake;
-  drawBar('rbarN', 'rmsN', lat(false)); drawBar('rbarB', 'rmsB', lat(true));
-  $('lesson').innerHTML = lessons();
-  G.result = { money: G.money, gear: gearShort() };
-  $('save').disabled = false;
-  renderLB();
-  show('result');
+function price() { return rand(96, 118).toFixed(2); }
+function setScreen(m, p, cls) { $('msg').innerHTML = m; const el = $('price'); el.textContent = p; el.className = 'price' + (cls ? ' ' + cls : ''); }
+function hot(on) { $('grab').classList.toggle('hot', on); }
+function botGrab(l) {
+  const f = $('f-' + l.id); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  const b = $('b-' + l.id); b.textContent = '搶到！'; b.classList.add('on');
 }
-function gearShort() {
-  return FMT[S.fmt].emo + RECV[S.recv].emo + DEC[S.dec].emo + (S.fmt === 'fast' && !S.reset ? '⚠️' : '');
-}
-function lessons() {
-  const n = lat(false), b = lat(true), out = [];
-  const parts = [['傳輸', b.tx], ['收封包', b.k], ['解碼', b.d]].sort((a, c) => c[1] - a[1]);
-  out.push(`<h3>🔍 你最慢的一段：${parts[0][0]}</h3>`);
-  if (G.st.fake > 0)
-    out.push(`<p>👻 你買到 ${G.st.fake} 次假特價。FAST 的「同上」只送有變的欄位，漏掉一個封包，後面的價格就會沿用錯的舊值。我們實驗丟掉 1% 封包，有 317 則收到的訊息解錯。</p><p class="tip">💡 打開「每個封包重設」只多 1% 頻寬，錯誤就完全擋住。</p>`);
-  if (S.fmt === 'ascii')
-    out.push(`<p>📜 ASCII 每則 51.6 bytes，是 FAST 的 6 倍。爆量時頻寬塞車，你光傳輸就要 ${Math.round(b.tx)} ms。這就是 OPRA 當年流量 8 年成長 200 倍時，必須改用壓縮格式的原因。</p>`);
-  if (S.fmt === 'fast' && S.dec === 'regex')
-    out.push(`<p>🔎 你選了 Regex 解 FAST，結果比逐 byte 迴圈還慢。我們實驗也是這樣：Python 裡 Regex 切完欄位還要再用迴圈還原數字，等於掃兩遍（1.37 µs 對 0.89 µs）。</p><p class="tip">💡 DotStar 把 Regex 編譯成狀態機，掃一次就解完，才真的快。</p>`);
-  if (S.fmt === 'fast' && S.dec === 'loop')
-    out.push(`<p>🗜️ FAST 很小，傳輸很快，但解碼要逐欄判斷長度，約是固定長度的 9 倍時間（0.89 µs 對 0.10 µs）。省下的傳輸時間被解碼吃掉了。</p>`);
-  if (S.fmt === 'fixed')
-    out.push(`<p>🧱 固定長度不用切欄位，解碼最快（0.10 µs）。缺點是比 FAST 大 2.4 倍，爆量時傳輸要 ${Math.round(b.tx)} ms。OPRA 在 2021 年也改用固定長度的 Pillar Binary，因為現在網路夠快，瓶頸變成解碼。</p>`);
-  if (S.recv === 'kernel')
-    out.push(`<p>🐌 一般網路收封包要經過作業系統 kernel 再複製一次，占你平常延遲的 ${Math.round(n.k / n.total * 100)}%。</p><p class="tip">💡 Kernel Bypass 讓網卡直接把資料寫進程式記憶體，這段幾乎消失。</p>`);
-  if (G.st.unseen > 0)
-    out.push(`<p>💨 有 ${G.st.unseen} 次你的畫面還沒更新，特價就被搶走了。反應再快也沒用，行情晚到就輸了。</p>`);
-  out.push(`<p class="tip">🏆 沒有一種裝備每欄都最強。預算有限時，要找出自己最慢的那一段先升級，這就是低延遲行情處理的取捨。</p>`);
-  return out.join('');
+function finish(mark) {
+  D.done = true; hot(false); D.tm.forEach(clearTimeout);
+  L.stats.push({ t: D.lanes[0].t, rt: D.rt, jam: D.jam });
+  L.res.push(mark); L.i++; renderDots();
+  setTimeout(() => { setScreen('等待特價包裹⋯', '－'); nextDeal(); }, 1800);
 }
 
-// ------------------------------------------------------------ leaderboard (localStorage)
-const LBK = 'qiangdan-lb-v1';
-function getLB() { try { return JSON.parse(localStorage.getItem(LBK)) || []; } catch (e) { return []; } }
-function renderLB() {
-  const lb = getLB();
-  $('lbt').innerHTML = lb.length
-    ? lb.map((r, i) => `<tr><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${esc(r.name)}</td><td>${r.gear}</td><td>$${r.money}</td></tr>`).join('')
-    : '<tr><td style="opacity:.6">還沒有紀錄，登記你的名字吧</td></tr>';
+function grab(ev) {
+  if (ev) ev.preventDefault();
+  if (!D || D.done) return;
+  if (D.state === 'visible') {
+    D.rt = now() - D.seenAt; D.state = 'won';
+    setScreen(`🎉 搶到了！你的反應 ${Math.round(D.rt)} ms`, D.price);
+    floatText('+1', '#19c46a'); sWin(); finish('✅');
+  } else if (D.state === 'ghost') {
+    D.state = 'fooled'; L.ghostSeen++;
+    setScreen('👻 是假特價！真的包裹早就掉進坑洞了', '－');
+    floatText('-1', '#ff6b5b'); sLose(); finish('👻');
+  } else if (D.state === 'travel' || D.state === 'gone') {
+    setScreen('⏳ 包裹還沒到你的螢幕喔！', '－');
+    $('grab').classList.remove('shake'); void $('grab').offsetWidth; $('grab').classList.add('shake');
+  }
 }
-function esc(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-$('save').onclick = () => {
-  const name = $('name').value.trim() || '無名交易員';
-  const lb = getLB(); lb.push({ name, ...G.result });
-  lb.sort((a, b) => b.money - a.money);
-  localStorage.setItem(LBK, JSON.stringify(lb.slice(0, 8)));
-  localStorage.setItem(LBK + '-name', name);
-  $('save').disabled = true; renderLB(); blip(700, .08);
-};
-$('name').value = localStorage.getItem(LBK + '-name') || '';
+function floatText(t, c) {
+  const r = $('grab').getBoundingClientRect(), d = document.createElement('div');
+  d.className = 'float'; d.textContent = t; d.style.color = c; d.style.left = (r.left + r.width / 2 - 20) + 'px'; d.style.top = (r.top - 10) + 'px';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 950);
+}
+$('grab').addEventListener('pointerdown', grab);
+document.addEventListener('keydown', e => { if (e.code === 'Space' && $('game').classList.contains('on') && !$('modal').classList.contains('on')) grab(e); });
 
-$('go').onclick = newGame;
-$('again').onclick = newGame;
-$('regear').onclick = () => { show('gear'); renderGear(); };
+// ------------------------------------------------------------ 關卡結算
+function endLevel() {
+  const wins = score(), pass = wins >= L.need;
+  const nextUp = L.ups.find(u => !upsGiven[u]);
+  const last = lvIdx === LEVELS.length - 1;
+  if (pass) { blip(523, .1); setTimeout(() => blip(659, .1), 120); setTimeout(() => blip(784, .2), 240); }
+
+  let html = `<div class="big-emo">${pass ? '🎉' : '😣'}</div><h2>${pass ? '過關！' : '沒過關⋯'}</h2>
+    <p class="center">搶到 ${Math.max(0, wins)} 個（目標 ${L.need} 個）<br>${L.res.join('')}</p>`;
+  html += compareHTML();
+  if (L.ghostSeen) html += `<div class="why">👻 你按到 ${L.ghostSeen} 次假特價！真空壓縮包為了省空間，跟上一箱一樣的東西只寫「同上」。上一箱掉進坑洞，你就照著錯的舊資料讀，看到不存在的特價。</div>`;
+  if (nextUp) {
+    const u = UPS[nextUp];
+    if (nextUp === 'robot') html += `<div class="why">🤔 咦？包裹變小了，怎麼還是輸？看上面：壓縮包在公路上很快，可是<b>自己拆要拆很久</b>，省下的時間全被拆包裹吃掉了！</div>`;
+    html += `<div class="upcard"><span class="gift">🎁 獲得升級道具</span><div class="e">${u.e}</div><b>${u.name}</b><p style="margin:6px 0">${u.line}</p><small class="term">${u.term}</small></div>`;
+  }
+  const btn = pass
+    ? `<button class="btn ok" id="nx">${last ? '看結局 🏆' : (nextUp ? '裝上道具，下一關 ▶' : '下一關 ▶')}</button>`
+    : `<button class="btn" id="nx">${nextUp ? '裝上道具再挑戰 ▶' : '再挑戰一次 ▶'}</button>`;
+  html += `<div class="row-btns">${btn}</div>`;
+  if (!pass && !nextUp) html += `<p class="center" style="font-size:14px;opacity:.75">提示：看到包裹快到螢幕，就先把手指放在按鈕上！</p>`;
+  modal(html);
+  $('nx').onclick = () => {
+    if (nextUp) { upsGiven[nextUp] = true; applyUp(nextUp); }
+    closeModal();
+    if (pass) { if (last) return ending(); lvIdx++; }
+    levelIntro();
+  };
+}
+function applyUp(k) {
+  if (k === 'etc') P.etc = true;
+  if (k === 'vac') P.box = 'vac';
+  if (k === 'robot') P.robot = true;
+  if (k === 'reset') P.reset = true;
+}
+
+// 跟這關最快的對手比，包裹在每一站各花多久
+function compareHTML() {
+  const jam = L.stats.some(s => s.jam);
+  const me = times(P, jam);
+  const speed = id => times(BOTS[id].gear, jam).total + BOTS[id].react;
+  const rvId = L.rivals.slice().sort((a, b) => speed(a) - speed(b))[0];
+  const rv = BOTS[rvId], rt = times(rv.gear, jam);
+  const rts = L.stats.map(s => s.rt).filter(Boolean);
+  const myRt = rts.length ? rts.reduce((a, b) => a + b) / rts.length : null;
+  const rows = [['🛣️ 公路', me.road, rt.road], ['🚧 收費站', me.toll, rt.toll], ['📭 拆包裹', me.unpack, rt.unpack]];
+  if (myRt) rows.push(['✋ 反應', myRt, rv.react]);
+  const worst = rows.slice(0, 3).reduce((w, r) => (r[1] - r[2] > w[1] - w[2] ? r : w));
+  const gapMs = worst[1] - worst[2];
+  const max = Math.max(...rows.flatMap(r => [r[1], r[2]]));
+  const bar = (v, cls, who) => `<div class="b"><i class="${cls}" style="width:${Math.max(3, v / max * 72)}%"></i>${who} ${Math.round(v)} ms</div>`;
+  let h = `<div class="cmp"><b>⏱️ 你 vs ${rv.f} ${rv.n}：每一站花多久${jam ? '（塞車時）' : ''}</b>`;
+  for (const r of rows) h += `<div class="r${r === worst && gapMs > 20 ? ' hl' : ''}"><span>${r[0]}</span><div class="bars">${bar(r[1], 'me', '你')}${bar(r[2], 'rv', rv.f)}</div></div>`;
+  h += '</div>';
+  if (gapMs > 20) h += `<div class="why">🔍 你最慢的一站是 <b>${worst[0]}</b>，比 ${rv.n} 多花了 ${Math.round(gapMs)} ms。</div>`;
+  return h;
+}
+
+// ------------------------------------------------------------ 結局
+function ending() {
+  const it = (e, a, b) => `<div class="it"><div class="e">${e}</div><div><b>${a}</b><small class="term">${b}</small></div></div>`;
+  modal(`<div class="big-emo">👑</div><h2>你是搶單王！</h2>
+    <p class="center">你一路升級，讓特價包裹最快送到螢幕。<br>這四個道具就是我們專題研究的四件事：</p>
+    <div class="recap">
+      ${it('🗜️', '真空壓縮包＝FAST 壓縮', '行情從 51.6 bytes 壓到 8.6 bytes，爆量塞車時最有用。')}
+      ${it('🤖', '拆包機器人＝DotStar 狀態機', '壓縮包難拆，在 Python 裡解碼比固定長度格式慢約 9 倍，要靠編譯好的狀態機一次解完。')}
+      ${it('🚀', 'ETC 專用道＝Kernel Bypass', '封包不經過作業系統，網卡直接交給程式，也就是 U-Net 的做法。')}
+      ${it('🏷️', '每箱寫清楚＝每封包重設', '只多 1% 頻寬，漏包時就不會讀到錯的價格。')}
+    </div>
+    <div class="why">💡 每一站都可能是最慢的那一段。先找出自己卡在哪，再升級那一站，這就是低延遲行情處理在做的事。</div>
+    <div class="row-btns"><button class="btn" id="again">從頭再玩</button></div>`);
+  $('again').onclick = () => { closeModal(); show('home'); };
+}
 </script>
 </body>
 </html>
